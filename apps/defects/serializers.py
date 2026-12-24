@@ -110,6 +110,31 @@ class BugSerializer(serializers.ModelSerializer):
             reported_by=self.context["request"].user,
         )
 
+    def update(self, instance, validated_data):
+        validated_data.pop("test_run_case_ids", None)
+        old_assignee_id = instance.assigned_to_id
+        old_severity = instance.severity
+        updated = super().update(instance, validated_data)
+        user = self.context["request"].user
+
+        if updated.assigned_to_id != old_assignee_id:
+            BugHistory.objects.create(
+                bug=updated,
+                changed_by=user,
+                field_name="assigned_to",
+                old_value=str(old_assignee_id or ""),
+                new_value=str(updated.assigned_to_id or ""),
+            )
+        if updated.severity != old_severity:
+            BugHistory.objects.create(
+                bug=updated,
+                changed_by=user,
+                field_name="severity",
+                old_value=old_severity,
+                new_value=updated.severity,
+            )
+        return updated
+
 
 class BugTransitionSerializer(serializers.Serializer):
     target_status = serializers.ChoiceField(choices=Bug.Status.choices)

@@ -114,10 +114,18 @@ class BugHistoryListView(generics.ListAPIView):
         return BugHistory.objects.filter(bug=bug).select_related("changed_by")
 
 
+MAX_ATTACHMENT_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB
+
+
 def _create_attachment(request, **parent_kwargs):
     uploaded = request.FILES.get("file")
     if not uploaded:
         return Response({"file": "A file is required."}, status=status.HTTP_400_BAD_REQUEST)
+    if uploaded.size > MAX_ATTACHMENT_SIZE_BYTES:
+        return Response(
+            {"file": "Attachment size exceeds the 10 MB limit."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
 
     attachment = Attachment.objects.create(
         file=uploaded,
