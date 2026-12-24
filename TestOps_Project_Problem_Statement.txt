@@ -1,0 +1,497 @@
+TESTOPS – TEST CASE & BUG TRACKING MANAGEMENT PLATFORM
+======================================================
+
+TECHNOLOGY STACK
+----------------
+- Python
+- Django
+- Django REST Framework
+- PostgreSQL
+- JavaScript
+- HTML, CSS, Bootstrap
+- JWT authentication
+- Pytest
+- Git/GitHub
+- Docker
+
+1. PROBLEM STATEMENT
+--------------------
+Background
+----------
+In software development companies, testing is an important part of the software development lifecycle (SDLC).
+
+Before releasing a software application, QA engineers need to verify that all functionalities work as expected. They create test cases, execute test scenarios, identify defects, report bugs, and verify fixes provided by developers.
+
+However, many small and medium-sized development teams manage these activities using multiple disconnected tools, spreadsheets, documents, and communication platforms.
+
+This creates several problems:
+1. Test cases become difficult to maintain as projects grow.
+2. Duplicate bug reports are frequently created.
+3. Test execution history is difficult to track.
+4. Testers and developers may not have clear ownership of issues.
+5. Managers cannot easily identify testing bottlenecks.
+6. Historical testing information is scattered across multiple locations.
+7. There is no single place to understand the quality and stability of a software release.
+
+Proposed Solution
+-----------------
+Develop a centralized web-based application called TestOps that provides a unified platform for managing software testing activities.
+
+The application will allow organizations to create projects, manage team members, organize test cases, execute test runs, report defects, and generate testing reports.
+
+It will provide role-based access so that administrators, project managers, QA engineers, and developers can work together within the same platform.
+
+The system will maintain historical records of test executions and bug reports, allowing teams to understand testing progress and make better release decisions.
+
+2. REAL-WORLD SCENARIO
+----------------------
+Imagine a company developing an e-commerce application.
+
+The development team has:
+- 1 Project Manager
+- 2 QA Engineers
+- 3 Developers
+
+The team is preparing to release a new version of its application.
+
+The QA team needs to verify:
+- User registration
+- User login
+- Product search
+- Add to cart
+- Payment processing
+- Order placement
+- Order history
+
+Currently, testers maintain test cases in Excel and report bugs through separate tools.
+
+For example, a QA engineer executes a login test case and discovers that users cannot log in with valid credentials. The tester reports the issue to a developer. The developer fixes it and asks QA to verify it again.
+
+The tester needs to know:
+- Which test case failed?
+- Which application version was tested?
+- Who reported the bug?
+- Which developer fixed it?
+- When was it fixed?
+- Was the issue successfully retested?
+- Did the same issue occur in previous releases?
+
+TestOps should manage this complete workflow in one place.
+
+3. USER ROLES AND RESPONSIBILITIES
+----------------------------------
+Administrator
+- Create and manage users.
+- Assign roles.
+- Manage projects.
+- Configure application settings.
+
+Project Manager
+- Create projects.
+- Assign testers and developers.
+- Monitor test execution.
+- Review bug reports.
+- Generate project reports.
+
+QA Engineer
+- Create test cases.
+- Organize test suites.
+- Execute test cases.
+- Report defects.
+- Verify bug fixes.
+
+Developer
+- View assigned bugs.
+- Update bug status.
+- Add investigation comments.
+- Submit resolution details.
+- Request QA verification.
+
+4. FUNCTIONAL REQUIREMENTS – DETAILED MODULES
+---------------------------------------------
+
+MODULE 1: AUTHENTICATION AND USER MANAGEMENT
+Objective: Securely manage users and control access to the application.
+
+Requirements:
+1. Users should be able to register and log in.
+2. Users should be able to log out.
+3. Users should be able to reset forgotten passwords.
+4. The system should support JWT-based authentication for API access.
+5. Administrators should be able to create, update, deactivate, and manage users.
+6. Each user should have a role.
+7. Users should only access functionalities permitted by their roles.
+
+Example:
+A QA engineer should be able to create test cases and report bugs but should not be able to manage organization-wide user permissions.
+
+MODULE 2: PROJECT MANAGEMENT
+Objective: Allow teams to manage multiple software projects.
+
+Requirements:
+1. Create a new project.
+2. Update project information.
+3. Assign project members.
+4. Set project start and end dates.
+5. Maintain project status.
+6. View all projects assigned to a user.
+7. Track project testing progress.
+
+Example project:
+- Project name: E-commerce Platform
+- Project key: ECOM
+- Description: Online shopping application
+- Status: Active
+- Manager: Project Manager
+- QA members: QA Engineer 1 and QA Engineer 2
+
+Every project should have its own test cases, test suites, test runs, and bugs.
+
+MODULE 3: TEST CASE MANAGEMENT
+Objective: Provide a centralized system for creating, organizing, and maintaining test cases.
+
+A test case describes a specific functionality that needs to be verified.
+
+Requirements:
+1. Create test cases.
+2. Update existing test cases.
+3. Delete or archive test cases.
+4. Assign unique test case IDs.
+5. Organize test cases into modules.
+6. Define test preconditions.
+7. Define execution steps.
+8. Specify expected results.
+9. Set priority.
+10. Maintain test case history.
+
+Example:
+- Test Case ID: TC-ECOM-001
+- Title: Verify login with valid credentials
+- Module: Authentication
+- Priority: High
+- Type: Functional
+- Preconditions: User account exists
+
+Test steps:
+1. Open the login page.
+2. Enter a valid email address.
+3. Enter a valid password.
+4. Click the Login button.
+
+Expected result:
+User should successfully log in and navigate to the dashboard.
+
+MODULE 4: TEST SUITE MANAGEMENT
+Objective: Group related test cases together for organized execution.
+
+Requirements:
+1. Create test suites.
+2. Add multiple test cases to a suite.
+3. Remove test cases from suites.
+4. Organize suites by functionality.
+5. Maintain suite descriptions.
+6. Reuse test cases across different test suites.
+
+Example – Authentication Test Suite:
+- TC-001: Login with valid credentials.
+- TC-002: Login with invalid credentials.
+- TC-003: Login with empty fields.
+- TC-004: Password reset.
+- TC-005: Account lockout after repeated failed login attempts.
+
+MODULE 5: TEST EXECUTION MANAGEMENT
+Objective: Allow QA engineers to execute test cases and record actual testing results.
+
+Requirements:
+1. Create a test run.
+2. Select a test suite or individual test cases.
+3. Assign test runs to QA engineers.
+4. Record actual execution results.
+5. Mark test cases as Pass, Fail, Blocked, or Not Executed.
+6. Add execution comments.
+7. Attach screenshots or other evidence.
+8. Maintain execution history.
+9. Calculate test execution statistics.
+
+Example:
+A test run contains 100 test cases:
+- Passed: 75
+- Failed: 15
+- Blocked: 5
+- Not Executed: 5
+- Total: 100
+
+Pass Rate = (75 / 100) x 100 = 75%
+
+Important business rule:
+Every execution should create a historical record. If a test case passes today and fails in the next release, the previous result should not be overwritten.
+
+MODULE 6: BUG / DEFECT MANAGEMENT
+Objective: Provide a centralized defect tracking system.
+
+Requirements:
+1. Create bug reports.
+2. Assign unique bug IDs.
+3. Link bugs to projects.
+4. Link bugs to failed test executions.
+5. Assign bugs to developers.
+6. Set severity and priority.
+7. Update bug status.
+8. Add comments and attachments.
+9. Maintain bug history.
+10. Allow QA engineers to retest resolved bugs.
+
+Example:
+- Bug ID: BUG-ECOM-001
+- Title: Login fails with valid credentials
+- Reported by: QA Engineer
+- Assigned to: Developer 1
+- Severity: Critical
+- Priority: High
+- Status: Open
+- Linked test: TC-ECOM-001
+
+Steps to reproduce:
+1. Open the login page.
+2. Enter valid credentials.
+3. Click Login.
+4. Observe the error message.
+
+Expected: User should successfully log in.
+Actual: Application displays an internal server error.
+
+Bug lifecycle:
+Open -> Assigned -> In Progress -> Resolved -> Ready for QA -> Verified / Closed
+
+If verification fails, the bug is reopened and sent back to development.
+
+MODULE 7: DASHBOARD AND REPORTING
+Objective: Give managers and team members a real-time overview of testing activities.
+
+Requirements:
+1. Display total projects.
+2. Display total test cases.
+3. Show passed and failed tests.
+4. Display open and closed bugs.
+5. Show project-wise testing progress.
+6. Display bug severity distribution.
+7. Generate reports for individual test runs.
+8. Filter reports by project, date, and execution status.
+
+Example dashboard:
+- Active projects: 5
+- Total test cases: 450
+- Passed tests: 320
+- Failed tests: 80
+- Open bugs: 24
+- Closed bugs: 65
+
+The dashboard should retrieve this information dynamically from PostgreSQL through Django REST APIs.
+
+5. DATABASE DESIGN – POSTGRESQL
+-------------------------------
+Proposed initial tables:
+
+1. users – User accounts.
+2. roles – User roles.
+3. projects – Project information.
+4. project_members – Project-user relationships.
+5. test_cases – Test case information.
+6. test_steps – Individual test steps.
+7. test_suites – Test suite information.
+8. suite_test_cases – Suite and test case relationships.
+9. test_runs – Test execution sessions.
+10. test_run_cases – Individual test execution results.
+11. bugs – Defect information.
+12. bug_comments – Bug discussions.
+13. attachments – Uploaded files.
+14. bug_history – Bug status changes.
+
+Important relationships:
+- One project can have multiple test cases.
+- One project can have multiple test suites.
+- One test suite can contain multiple test cases.
+- One test case can belong to multiple test suites.
+- One test run can contain multiple test cases.
+- One test case can have multiple execution records over time.
+- One bug can be linked to one or more failed execution records.
+- One developer can be assigned multiple bugs.
+
+These are proposed initial entities. Exact constraints and relationships should be finalized during database design.
+
+6. TECHNICAL ARCHITECTURE
+-------------------------
+Frontend – JavaScript
+- HTML
+- CSS
+- Bootstrap
+- JavaScript
+- Dashboard, forms, tables, and charts
+
+Communication:
+- HTTP
+- JSON
+- REST APIs
+
+Backend – Django REST Framework
+- Authentication
+- Business logic
+- Permissions
+- Serializers
+- Views
+- Models
+
+Database – PostgreSQL
+- Users
+- Projects
+- Test cases
+- Test runs
+- Bugs
+
+Suggested Django application structure:
+
+testops/
+    config/
+        settings.py
+        urls.py
+        wsgi.py
+
+    accounts/
+    projects/
+    testcases/
+    testsuites/
+    executions/
+    defects/
+    reports/
+
+    templates/
+    static/
+        css/
+        js/
+        images/
+
+    requirements.txt
+    manage.py
+
+7. NON-FUNCTIONAL REQUIREMENTS
+------------------------------
+Security:
+- Password hashing, JWT, and authorization.
+
+Performance:
+- Efficient database queries and pagination.
+
+Scalability:
+- Support multiple projects and users.
+
+Reliability:
+- Maintain accurate execution history.
+
+Maintainability:
+- Modular Django applications.
+
+Data integrity:
+- Foreign keys, constraints, and transactions.
+
+Usability:
+- Simple and responsive interface.
+
+Auditability:
+- Track important user actions and changes.
+
+8. ADVANCED FEATURES – AFTER MVP
+--------------------------------
+1. Email notifications: Notify developers when bugs are assigned.
+2. Advanced filtering: Filter bugs by severity, status, developer, and date.
+3. Audit logs: Track who changed what and when.
+4. File uploads: Attach screenshots and logs to bug reports.
+5. API documentation: Integrate Swagger/OpenAPI.
+6. Automated test integration: Import automated test results from pytest or JUnit XML reports.
+7. Release management: Associate test runs and bugs with software versions.
+8. Caching: Use Redis for frequently accessed dashboard information.
+9. Background jobs: Use Celery for asynchronous notifications and report generation.
+
+9. PROJECT COMPLETION CRITERIA
+------------------------------
+The project should be considered complete when:
+- A user can register and log in securely.
+- An administrator can manage users and roles.
+- A project manager can create projects and assign members.
+- A QA engineer can create test cases and test suites.
+- A QA engineer can execute test cases and save results.
+- A failed test can generate a linked bug report.
+- A developer can resolve an assigned bug.
+- A QA engineer can verify the fix or reopen the bug.
+- Historical test execution records are preserved.
+- Managers can view testing statistics and generate reports.
+- REST APIs are documented and tested.
+- The application is deployed and accessible online.
+
+10. WHY THIS PROJECT IS VALUABLE IN INTERVIEWS
+---------------------------------------------
+Database design:
+- Demonstrate many-to-many relationships and normalization.
+
+Django:
+- Demonstrate models, serializers, views, and middleware.
+
+REST APIs:
+- Demonstrate API design, validation, and HTTP status codes.
+
+PostgreSQL:
+- Demonstrate joins, indexes, and transactions.
+
+Authentication:
+- Demonstrate JWT and role-based access.
+
+Backend logic:
+- Demonstrate bug lifecycle and execution history.
+
+Performance:
+- Demonstrate query optimization and caching.
+
+Testing:
+- Demonstrate unit and integration testing.
+
+System design:
+- Demonstrate modular architecture and scalability.
+
+11. DEVELOPMENT ROADMAP
+-----------------------
+PHASE 1 – MVP
+- Authentication
+- User roles
+- Project management
+- Test case management
+- Test execution
+- Bug tracking
+
+PHASE 2 – PROFESSIONAL VERSION
+- Dashboard and analytics
+- Search, filtering, and pagination
+- Audit history
+- API documentation
+- Automated testing
+- Docker deployment
+
+PHASE 3 – ADVANCED VERSION
+- Automated test result integration
+- Redis caching
+- Celery background jobs
+- Release management
+- Performance optimization
+
+RECOMMENDED STARTING APPROACH
+-----------------------------
+Do not start coding immediately.
+
+First finalize:
+1. Requirements and user workflows.
+2. Database schema and ER diagram.
+3. API endpoints and request/response formats.
+4. Role permissions and business rules.
+5. MVP scope.
+
+Then implement the backend, connect the frontend, add tests, and deploy the application.
+
+The goal is not just to build another CRUD application. Build a maintainable, tested, real-world application that demonstrates database design, backend engineering, API development, security, and practical business logic.
