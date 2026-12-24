@@ -14,7 +14,11 @@ class DashboardReportView(APIView):
 
     def get(self, request):
         raw_project_id = request.query_params.get("project_id")
-        project_id = int(raw_project_id) if raw_project_id else None
+        project_id = None
+        if raw_project_id:
+            if not raw_project_id.isdigit():
+                return Response({"project_id": "Must be a positive integer."}, status=status.HTTP_400_BAD_REQUEST)
+            project_id = int(raw_project_id)
         date_from = request.query_params.get("date_from")
         date_to = request.query_params.get("date_to")
         data = ReportService.get_dashboard_summary(

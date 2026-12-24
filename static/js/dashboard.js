@@ -51,16 +51,7 @@ async function loadDashboard(projectId = "") {
 async function initDashboardFilters() {
     if (!Auth.requireAuth()) return;
     const select = document.getElementById("dashProjectFilter");
-    const res = await ApiClient.request("/projects/");
-    if (res.ok) {
-        const data = await res.json();
-        (data.results || []).forEach((p) => {
-            const opt = document.createElement("option");
-            opt.value = p.id;
-            opt.textContent = `${p.project_key} – ${p.name}`;
-            select.appendChild(opt);
-        });
-    }
+    await Auth.populateProjectSelect(select);
     select.addEventListener("change", () => loadDashboard(select.value));
     await loadDashboard();
 }

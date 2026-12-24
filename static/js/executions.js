@@ -54,16 +54,7 @@ async function markRunCase(runId, runName, rcId, status) {
 document.addEventListener("DOMContentLoaded", async () => {
     if (!Auth.requireAuth()) return;
     const select = document.getElementById("execProjectSelect");
-    const res = await ApiClient.request("/projects/");
-    if (res.ok) {
-        const data = await res.json();
-        (data.results || []).forEach((p) => {
-            const opt = document.createElement("option");
-            opt.value = p.id;
-            opt.textContent = `${p.project_key} – ${p.name}`;
-            select.appendChild(opt);
-        });
-        if (select.value) loadRuns(select.value);
-    }
+    await Auth.populateProjectSelect(select);
+    if (select.value) loadRuns(select.value);
     select.addEventListener("change", () => loadRuns(select.value));
 });

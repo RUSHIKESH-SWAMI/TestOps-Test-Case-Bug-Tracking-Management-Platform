@@ -89,6 +89,18 @@ const Auth = {
         localStorage.clear();
         window.location.href = "/login/";
     },
+
+    async populateProjectSelect(selectEl) {
+        const res = await ApiClient.request("/projects/");
+        if (!res.ok) return;
+        const data = await res.json();
+        (data.results || []).forEach((p) => {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = `${p.project_key} – ${p.name}`;
+            selectEl.appendChild(opt);
+        });
+    },
 };
 
 document.addEventListener("DOMContentLoaded", () => Auth.renderNavbar());

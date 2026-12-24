@@ -18,17 +18,8 @@ async function loadTestCases(projectId) {
 document.addEventListener("DOMContentLoaded", async () => {
     if (!Auth.requireAuth()) return;
     const select = document.getElementById("tcProjectSelect");
-    const res = await ApiClient.request("/projects/");
-    if (res.ok) {
-        const data = await res.json();
-        (data.results || []).forEach((p) => {
-            const opt = document.createElement("option");
-            opt.value = p.id;
-            opt.textContent = `${p.project_key} – ${p.name}`;
-            select.appendChild(opt);
-        });
-        if (select.value) loadTestCases(select.value);
-    }
+    await Auth.populateProjectSelect(select);
+    if (select.value) loadTestCases(select.value);
     select.addEventListener("change", () => loadTestCases(select.value));
 
     document.getElementById("tcForm")?.addEventListener("submit", async (e) => {
