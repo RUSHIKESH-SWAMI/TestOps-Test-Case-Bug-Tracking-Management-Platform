@@ -1,0 +1,74 @@
+
+> testops-frontend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v4.1.12 <project-root>/frontend
+      Coverage enabled with v8
+
+ ✓ src/test/app.test.tsx (8 tests) 9023ms
+     ✓ redirects unauthenticated users to /login and logs in successfully  995ms
+     ✓ allows registration flow and navigates to login  505ms
+     ✓ allows Admin to create and archive a project with Esc-closable modal  489ms
+     ✓ allows QA to list and create test cases  752ms
+     ✓ allows QA to execute a test case and view bugs with lifecycle transitions  1204ms
+     ✓ supports creating test runs, archiving projects/cases, mobile menu, and 404 route  1365ms
+     ✓ supports reporting bugs from BugsPage, filtering dashboard, archiving test cases, and logout  3699ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  00:54:59
+   Duration  12.32s (transform 442ms, setup 451ms, import 953ms, tests 9.02s, environment 956ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   80.74 |    72.34 |   78.94 |    81.4 |                   
+ src               |   66.66 |      100 |      50 |   66.66 |                   
+  App.tsx          |   66.66 |      100 |      50 |   66.66 | 32                
+  vite-env.d.ts    |       0 |        0 |       0 |       0 |                   
+ src/api           |   64.13 |       56 |   82.14 |   64.83 |                   
+  auth.ts          |      75 |      100 |      75 |      75 | 32-33             
+  client.ts        |    32.6 |    47.61 |   42.85 |   33.33 | 30-31,46-87       
+  defects.ts       |     100 |      100 |     100 |     100 |                   
+  executions.ts    |     100 |      100 |     100 |     100 |                   
+  projects.ts      |     100 |      100 |     100 |     100 |                   
+  reports.ts       |     100 |      100 |     100 |     100 |                   
+  testcases.ts     |     100 |      100 |     100 |     100 |                   
+ src/components    |   98.55 |    86.44 |     100 |   98.48 |                   
+  Badge.tsx        |     100 |    66.66 |     100 |     100 | 39                
+  Button.tsx       |     100 |      100 |     100 |     100 |                   
+  ...irmDialog.tsx |     100 |      100 |     100 |     100 |                   
+  EmptyState.tsx   |     100 |      100 |     100 |     100 |                   
+  Input.tsx        |     100 |    66.66 |     100 |     100 | 21-29             
+  Modal.tsx        |     100 |      100 |     100 |     100 |                   
+  Navbar.tsx       |     100 |      100 |     100 |     100 |                   
+  ...ctedRoute.tsx |   85.71 |       75 |     100 |   85.71 | 10                
+  Select.tsx       |     100 |    66.66 |     100 |     100 | 27-41             
+  Skeleton.tsx     |     100 |      100 |     100 |     100 |                   
+ ...nents/features |   82.65 |    68.75 |   76.47 |   82.97 |                   
+  ...tailModal.tsx |   94.23 |    76.47 |   92.85 |   95.83 | 72,88             
+  BugFormModal.tsx |    82.5 |       60 |   83.33 |   82.05 | ...7,70-72,96-107 
+  ...FormModal.tsx |   79.31 |    66.66 |      80 |   79.31 | 25-26,44-46,83    
+  ...FormModal.tsx |   78.78 |    71.42 |   71.42 |   78.78 | ...6,56-58,90-101 
+  ...FormModal.tsx |    73.8 |    71.42 |   53.84 |   74.35 | ...2,69-71,96,111 
+ src/context       |   67.39 |       50 |   66.66 |   68.18 |                   
+  AuthContext.tsx  |   66.66 |       50 |   66.66 |   67.44 | 12,28-50          
+  auth-context.ts  |     100 |      100 |     100 |     100 |                   
+ src/hooks         |      88 |     37.5 |   88.88 |    87.5 |                   
+  useAuth.ts       |      75 |       50 |     100 |      75 | 7                 
+  useProjects.ts   |   90.47 |    33.33 |    87.5 |      90 | 28-29             
+ src/pages         |   83.04 |    76.57 |   74.48 |   83.95 |                   
+  BugsPage.tsx     |   77.08 |     82.6 |      65 |   76.74 | ...-84,97-143,201 
+  ...boardPage.tsx |   93.54 |    70.83 |      90 |   93.54 | 37-38             
+  ...tionsPage.tsx |   78.26 |    75.38 |   65.51 |   78.33 | ...13-228,258-261 
+  LoginPage.tsx    |   92.59 |     87.5 |     100 |   92.59 | 25-26             
+  NotFoundPage.tsx |     100 |      100 |     100 |     100 |                   
+  ProjectsPage.tsx |   84.61 |    60.86 |   77.77 |      88 | 36,71,124         
+  RegisterPage.tsx |   80.64 |       50 |     100 |   80.64 | 21,27-28,43-45    
+  ...CasesPage.tsx |   83.63 |       84 |   73.68 |   85.71 | ...99,127-139,200 
+ src/utils         |   71.42 |    55.17 |     100 |   76.92 |                   
+  errors.ts        |   71.42 |       56 |     100 |   71.42 | 10,14,22,30-31,39 
+  format.ts        |   71.42 |       50 |     100 |     100 | 2-4               
+-------------------|---------|----------|---------|---------|-------------------
