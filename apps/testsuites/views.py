@@ -1,29 +1,16 @@
 """Views for testsuites."""
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
-from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.accounts.models import Role
 from apps.accounts.permissions import IsQAEngineer
-from apps.projects.models import Project, ProjectMember
-from apps.projects.permissions import IsProjectMember
+from apps.projects.models import Project
+from apps.projects.permissions import IsProjectMember, get_project_for_member
 from apps.testcases.models import TestCase
 from .models import SuiteTestCase, TestSuite
 from .serializers import SuiteCasesActionSerializer, TestSuiteSerializer
-
-
-def _ensure_project_member(user, project: Project) -> None:
-    if user.role.code == Role.Code.ADMIN:
-        return
-    is_member = (
-        project.manager_id == user.pk
-        or ProjectMember.objects.filter(project=project, user=user).exists()
-    )
-    if not is_member:
-        raise PermissionDenied("You are not a member of this project.")
 
 
 class ProjectTestSuiteListCreateView(generics.ListCreateAPIView):
@@ -39,9 +26,7 @@ class ProjectTestSuiteListCreateView(generics.ListCreateAPIView):
         return [IsAuthenticated()]
 
     def get_project(self) -> Project:
-        project = get_object_or_404(Project, pk=self.kwargs["project_id"])
-        _ensure_project_member(self.request.user, project)
-        return project
+        return get_project_for_member(self.request.user, self.kwargs["project_id"])
 
     def get_queryset(self):
         project = self.get_project()
