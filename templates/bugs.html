@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Bugs – TestOps{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Bugs & Defects</h3>
+    <div class="d-flex gap-2">
+        <select id="bugProjectSelect" class="form-select form-select-sm"></select>
+        <select id="bugStatusFilter" class="form-select form-select-sm">
+            <option value="">All Statuses</option>
+            <option>OPEN</option><option>ASSIGNED</option><option>IN_PROGRESS</option>
+            <option>RESOLVED</option><option>READY_FOR_QA</option><option>VERIFIED</option>
+            <option>CLOSED</option><option>REOPENED</option>
+        </select>
+    </div>
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Code</th><th>Title</th><th>Severity</th><th>Priority</th><th>Status</th><th>Assignee</th></tr>
+            </thead>
+            <tbody id="bugsTableBody"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="/static/js/bugs.js"></script>
+{% endblock %}

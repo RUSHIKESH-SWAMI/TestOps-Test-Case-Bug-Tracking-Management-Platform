@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Test Cases – TestOps{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Test Cases</h3>
+    <div class="d-flex gap-2">
+        <select id="tcProjectSelect" class="form-select form-select-sm"></select>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#tcModal">+ New Test Case</button>
+    </div>
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Code</th><th>Title</th><th>Module</th><th>Priority</th><th>Type</th></tr>
+            </thead>
+            <tbody id="tcTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="tcModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Create Test Case</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form id="tcForm">
+            <div class="modal-body">
+                <div class="mb-2"><label class="form-label">Title</label><input type="text" id="tcTitle" class="form-control" required></div>
+                <div class="mb-2"><label class="form-label">Module</label><input type="text" id="tcModule" class="form-control" required></div>
+                <div class="mb-2"><label class="form-label">Priority</label>
+                    <select id="tcPriority" class="form-select"><option>LOW</option><option selected>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select>
+                </div>
+                <div class="mb-2"><label class="form-label">Expected Result</label><textarea id="tcExpected" class="form-control" required></textarea></div>
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-primary">Save</button></div>
+        </form>
+    </div></div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="/static/js/testcases.js"></script>
+{% endblock %}

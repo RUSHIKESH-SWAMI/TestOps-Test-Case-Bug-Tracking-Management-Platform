@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – TestOps{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Quality Dashboard</h3>
+    <select id="dashProjectFilter" class="form-select w-auto">
+        <option value="">All Assigned Projects</option>
+    </select>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="card text-bg-primary"><div class="card-body"><div class="small">Active Projects</div><h3 id="kpiProjects">0</h3></div></div></div>
+    <div class="col-md-2"><div class="card text-bg-dark"><div class="card-body"><div class="small">Test Cases</div><h3 id="kpiCases">0</h3></div></div></div>
+    <div class="col-md-2"><div class="card text-bg-success"><div class="card-body"><div class="small">Passed</div><h3 id="kpiPassed">0</h3></div></div></div>
+    <div class="col-md-2"><div class="card text-bg-danger"><div class="card-body"><div class="small">Failed</div><h3 id="kpiFailed">0</h3></div></div></div>
+    <div class="col-md-2"><div class="card text-bg-warning"><div class="card-body"><div class="small">Open Bugs</div><h3 id="kpiOpenBugs">0</h3></div></div></div>
+    <div class="col-md-2"><div class="card text-bg-secondary"><div class="card-body"><div class="small">Closed Bugs</div><h3 id="kpiClosedBugs">0</h3></div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Test Execution Breakdown</div>
+            <div class="card-body"><canvas id="execChart" height="220"></canvas></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Open Bugs by Severity</div>
+            <div class="card-body"><canvas id="bugChart" height="220"></canvas></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

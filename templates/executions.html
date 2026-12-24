@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Executions – TestOps{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Test Runs & Executions</h3>
+    <select id="execProjectSelect" class="form-select form-select-sm w-auto"></select>
+</div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Test Runs</div><ul id="runsList" class="list-group list-group-flush"></ul></div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold" id="runDetailTitle">Select a Test Run</div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light"><tr><th>Code</th><th>Title</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="runCasesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="/static/js/executions.js"></script>
+{% endblock %}

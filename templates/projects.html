@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Projects – TestOps{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Projects</h3>
+    <button id="newProjectBtn" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#projectModal">+ New Project</button>
+</div>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Key</th><th>Name</th><th>Status</th><th>Manager</th><th>Members</th></tr>
+            </thead>
+            <tbody id="projectsTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="projectModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Create Project</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form id="projectForm">
+            <div class="modal-body">
+                <div class="mb-3"><label class="form-label">Project Name</label><input type="text" id="projName" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Project Key (e.g. ECOM)</label><input type="text" id="projKey" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Description</label><textarea id="projDesc" class="form-control"></textarea></div>
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-primary">Create</button></div>
+        </form>
+    </div></div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="/static/js/projects.js"></script>
+{% endblock %}
