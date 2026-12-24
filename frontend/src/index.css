@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
+  --color-brand-50: #eff4ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1a4df0;
+  --color-brand-700: #1d4ed8;
 }
 
 @layer base {
   body {
+    background-color: #f7f8fc;
+    color: #111827;
     font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 }

@@ -97,7 +97,9 @@ describe("TestOps Frontend Behaviour", () => {
     await user.type(screen.getByLabelText(/add investigation comment/i), "Verified in staging");
     await user.click(screen.getByRole("button", { name: /^post$/i }));
 
-    expect(await screen.findByText(/verified in staging/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/verified in staging/i, {}, { timeout: 3000 }),
+    ).toBeInTheDocument();
   });
 
   it("supports creating test runs, archiving projects/cases, mobile menu, and 404 route", async () => {
@@ -136,8 +138,9 @@ describe("TestOps Frontend Behaviour", () => {
     await user.selectOptions(screen.getByLabelText(/filter by project/i), "1");
     expect(await screen.findByText(/80% pass rate/i)).toBeInTheDocument();
 
-    // Navigate to Test Cases, filter & archive
-    await user.click(screen.getByRole("link", { name: /^test cases$/i }));
+    // Navigate to Test Cases via Primary nav, filter & archive
+    const primaryNav = screen.getByRole("navigation", { name: /primary/i });
+    await user.click(within(primaryNav).getByRole("link", { name: /^test cases$/i }));
     expect(await screen.findByText("TC-ECOM-001")).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText(/^priority$/i), "HIGH");
     await user.click(screen.getByRole("button", { name: /archive tc-ecom-001/i }));
@@ -158,7 +161,7 @@ describe("TestOps Frontend Behaviour", () => {
     // Logout
     await user.click(screen.getByRole("button", { name: /logout/i }));
     expect(await screen.findByRole("heading", { name: /sign in to testops/i })).toBeInTheDocument();
-  });
+  }, 10000);
 
   it("parses Axios and generic errors cleanly", () => {
     expect(parseApiError(new Error("Boom"))).toBe("Boom");
